@@ -6,7 +6,7 @@ export function GoogleButton({ onClick, label = 'Continue with Google', disabled
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl border border-surface-border bg-surface-card hover:bg-surface-border text-gray-200 hover:text-white font-medium text-sm transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+      className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl border border-slate-200 dark:border-[#2a2a2e] bg-slate-50 dark:bg-[#1e1e28] hover:bg-slate-100 dark:hover:bg-[#2a2a2e] text-slate-800 dark:text-gray-200 hover:text-slate-900 dark:hover:text-white font-medium text-sm transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
     >
       <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24">
         <path
