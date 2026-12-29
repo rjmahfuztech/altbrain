@@ -55,15 +55,15 @@ export function ConversationItem({
   return (
     <div
       onClick={handleSelect}
-      className={`group relative flex items-center gap-2.5 px-3 py-3 mx-2 rounded-xl cursor-pointer select-none transition-all duration-200 ${
+      className={`group relative flex items-center gap-2.5 px-3 py-2.5 mx-2 rounded-xl cursor-pointer select-none transition-all duration-200 ${
         isActive
-          ? 'bg-brand-900/40 text-brand-200 border-l-[3px] border-brand-400 pl-[9px]'
-          : 'text-gray-400 hover:bg-surface-input hover:text-gray-200'
+          ? 'bg-brand-500/10 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200 border-l-[3px] border-brand-500 pl-[9px] font-semibold'
+          : 'text-slate-600 dark:text-gray-400 hover:bg-slate-200/60 dark:hover:bg-[#1e1e28] hover:text-slate-900 dark:hover:text-gray-200'
       }`}
     >
       <MessageSquare
         size={16}
-        className={`flex-shrink-0 ${isActive ? 'text-brand-300' : 'text-surface-muted group-hover:text-gray-300'}`}
+        className={`flex-shrink-0 ${isActive ? 'text-brand-600 dark:text-brand-300' : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-gray-300'}`}
       />
 
       {isEditing ? (
@@ -74,17 +74,17 @@ export function ConversationItem({
             value={editTitle}
             onChange={(e) => setEditTitle(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="w-full bg-surface border border-brand-500/40 text-xs rounded px-1.5 py-0.5 text-white focus:outline-none"
+            className="w-full bg-white dark:bg-[#0d0d0f] border border-brand-500/40 text-xs rounded px-1.5 py-0.5 text-slate-900 dark:text-white focus:outline-none"
           />
           <button
             onClick={handleSave}
-            className="text-emerald-400 hover:text-emerald-300 transition-colors p-0.5 cursor-pointer"
+            className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300 transition-colors p-0.5 cursor-pointer"
           >
             <Check size={14} />
           </button>
           <button
             onClick={handleCancel}
-            className="text-rose-400 hover:text-rose-300 transition-colors p-0.5 cursor-pointer"
+            className="text-rose-600 dark:text-rose-400 hover:text-rose-500 dark:hover:text-rose-300 transition-colors p-0.5 cursor-pointer"
           >
             <X size={14} />
           </button>
@@ -106,7 +106,7 @@ export function ConversationItem({
               e.stopPropagation();
               setIsEditing(true);
             }}
-            className="p-1 text-surface-muted hover:text-white hover:bg-surface-border rounded transition-colors cursor-pointer"
+            className="p-1 text-slate-400 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-[#2a2a2e] rounded transition-colors cursor-pointer"
             title="Rename Chat"
           >
             <Edit2 size={12} />
@@ -116,7 +116,7 @@ export function ConversationItem({
               e.stopPropagation();
               onDelete(chat.id);
             }}
-            className="p-1 text-surface-muted hover:text-rose-400 hover:bg-surface-border rounded transition-colors cursor-pointer"
+            className="p-1 text-slate-400 dark:text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-200 dark:hover:bg-[#2a2a2e] rounded transition-colors cursor-pointer"
             title="Delete Chat"
           >
             <Trash2 size={12} />

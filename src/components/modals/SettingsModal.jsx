@@ -74,18 +74,18 @@ export function SettingsModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-            className="bg-surface-card border border-surface-border w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl relative z-10 p-6 flex flex-col gap-5"
+            className="bg-white dark:bg-[#161618] border border-slate-200 dark:border-[#2a2a2e] w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl relative z-10 p-6 flex flex-col gap-5"
           >
             
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-surface-border pb-3">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#2a2a2e] pb-3">
               <div className="flex items-center gap-2">
-                <Shield size={18} className="text-brand-300" />
-                <h3 className="text-base font-bold text-white">Settings</h3>
+                <Shield size={18} className="text-brand-500 dark:text-brand-300" />
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">Settings</h3>
               </div>
               <button
                 onClick={onClose}
-                className="text-surface-muted hover:text-white transition-colors cursor-pointer"
+                className="text-slate-400 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -93,8 +93,8 @@ export function SettingsModal({
 
             {/* API Settings Section - ONLY visible to Admin */}
             {isAdmin && (
-              <div className="flex flex-col gap-3">
-                <h4 className="text-xs font-bold text-gray-300 uppercase tracking-wide flex items-center gap-1.5">
+              <div className="flex flex-col gap-3 border-b border-slate-200 dark:border-[#2a2a2e] pb-4">
+                <h4 className="text-xs font-bold text-slate-500 dark:text-gray-300 uppercase tracking-wide flex items-center gap-1.5">
                   <Key size={12} />
                   API Configuration (Admin Only)
                 </h4>
@@ -107,11 +107,11 @@ export function SettingsModal({
                         value={apiKey}
                         onChange={(e) => setApiKey(e.target.value)}
                         placeholder="Enter Google Gemini API Key..."
-                        className="w-full bg-surface-input border border-surface-border rounded-xl px-4 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-brand-400 select-text"
+                        className="w-full bg-slate-100 dark:bg-[#1e1e28] border border-slate-200 dark:border-[#2a2a2e] rounded-xl px-4 py-2.5 text-xs text-slate-900 dark:text-gray-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-brand-500 select-text"
                       />
                       <button
                         onClick={() => setShowKey(!showKey)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-surface-muted hover:text-white transition-colors cursor-pointer"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-white transition-colors cursor-pointer"
                       >
                         {showKey ? <EyeOff size={14} /> : <Eye size={14} />}
                       </button>
@@ -123,8 +123,8 @@ export function SettingsModal({
                       disabled={isValidating || apiKey === currentApiKey}
                       className={`px-4 py-2.5 text-xs font-semibold rounded-xl active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer ${
                         apiKey === currentApiKey
-                          ? 'bg-surface border border-surface-border text-surface-muted cursor-not-allowed'
-                          : 'bg-brand-400 hover:bg-brand-500 text-white shadow-md shadow-brand-500/10'
+                          ? 'bg-slate-100 dark:bg-[#1e1e28] border border-slate-200 dark:border-[#2a2a2e] text-slate-400 dark:text-slate-500 cursor-not-allowed'
+                          : 'bg-brand-500 hover:bg-brand-600 text-white shadow-md shadow-brand-500/10'
                       }`}
                     >
                       {isValidating ? (
@@ -138,19 +138,19 @@ export function SettingsModal({
                     </button>
                   </div>
                   
-                  <div className="flex items-center justify-between text-[10px] text-surface-muted px-1 mt-0.5">
+                  <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 px-1 mt-0.5">
                     <a
                       href="https://aistudio.google.com/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-brand-400 hover:underline font-medium"
+                      className="text-brand-600 dark:text-brand-400 hover:underline font-medium"
                     >
-                      Get a API Key from Google AI Studio →
+                      Get an API Key from Google AI Studio →
                     </a>
                     {currentApiKey && (
                       <button
                         onClick={handleClearKey}
-                        className="text-rose-400 hover:underline font-semibold cursor-pointer"
+                        className="text-rose-600 dark:text-rose-400 hover:underline font-semibold cursor-pointer"
                       >
                         Clear Key
                       </button>
@@ -161,30 +161,30 @@ export function SettingsModal({
             )}
 
             {/* General Settings Section */}
-            <div className="flex flex-col gap-4 border-t border-surface-border pt-4">
-              <h4 className="text-xs font-bold text-gray-300 uppercase tracking-wide">
+            <div className="flex flex-col gap-4">
+              <h4 className="text-xs font-bold text-slate-500 dark:text-gray-300 uppercase tracking-wide">
                 Preferences & History
               </h4>
 
               {/* Theme Preference toggle */}
-              <div className="flex items-center justify-between bg-surface/50 border border-surface-border/50 rounded-xl p-3.5">
+              <div className="flex items-center justify-between bg-slate-50 dark:bg-[#1e1e28]/60 border border-slate-200 dark:border-[#2a2a2e] rounded-xl p-3.5">
                 <div className="flex flex-col">
-                  <span className="text-xs font-semibold text-gray-200">Color Theme</span>
-                  <span className="text-[10px] text-surface-muted mt-0.5">Switch between dark and light appearance</span>
+                  <span className="text-xs font-semibold text-slate-900 dark:text-gray-200">Color Theme</span>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Switch between dark and light appearance</span>
                 </div>
                 <button
                   onClick={toggleTheme}
-                  className="px-3.5 py-1.5 text-xs font-medium bg-surface-card border border-surface-border text-gray-300 hover:text-white rounded-xl transition-all cursor-pointer"
+                  className="px-3.5 py-1.5 text-xs font-semibold bg-white dark:bg-[#161618] border border-slate-200 dark:border-[#2a2a2e] text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white rounded-xl transition-all cursor-pointer shadow-sm"
                 >
                   {isDark ? 'Dark Mode' : 'Light Mode'}
                 </button>
               </div>
 
               {/* Model Selector */}
-              <div className="flex flex-col gap-2 bg-surface/50 border border-surface-border/50 rounded-xl p-3.5">
+              <div className="flex flex-col gap-2 bg-slate-50 dark:bg-[#1e1e28]/60 border border-slate-200 dark:border-[#2a2a2e] rounded-xl p-3.5">
                 <div className="flex flex-col mb-1">
-                  <span className="text-xs font-semibold text-gray-200">Active AI Model</span>
-                  <span className="text-[10px] text-surface-muted mt-0.5">Auto-fallback enabled — if one model hits quota, AltBrain retries the next automatically</span>
+                  <span className="text-xs font-semibold text-slate-900 dark:text-gray-200">Active AI Model</span>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Auto-fallback enabled — if one model hits quota, AltBrain retries the next automatically</span>
                 </div>
                 <div className="flex flex-col gap-1.5">
                   {GEMINI_MODELS.map((model) => (
@@ -193,29 +193,31 @@ export function SettingsModal({
                       onClick={() => dispatch({ type: 'SET_MODEL', payload: model.id })}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl border text-left text-xs transition-all cursor-pointer ${
                         selectedModel === model.id
-                          ? 'bg-brand-900/30 border-brand-500/30 text-brand-300'
-                          : 'bg-surface border-surface-border text-gray-400 hover:text-white hover:border-brand-500/20'
+                          ? 'bg-brand-500/10 dark:bg-brand-900/30 border-brand-500/40 text-brand-700 dark:text-brand-300'
+                          : 'bg-white dark:bg-[#161618] border-slate-200 dark:border-[#2a2a2e] text-slate-700 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white hover:border-brand-500/30'
                       }`}
                     >
                       <div>
                         <span className="font-semibold">{model.label}</span>
                         {model.badge && (
                           <span className={`ml-2 text-[9px] px-1.5 py-0.5 rounded-full font-bold ${
-                            model.badge === 'Latest' ? 'bg-brand-900 text-brand-300' : 'bg-emerald-950 text-emerald-400'
+                            model.badge === 'Latest'
+                              ? 'bg-brand-500/15 text-brand-700 dark:bg-brand-900 dark:text-brand-300'
+                              : 'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400'
                           }`}>{model.badge}</span>
                         )}
                       </div>
-                      {selectedModel === model.id && <Check size={12} className="text-brand-400" />}
+                      {selectedModel === model.id && <Check size={12} className="text-brand-600 dark:text-brand-400" />}
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* Danger Zone: Clear History */}
-              <div className="flex items-center justify-between border border-rose-500/15 bg-rose-950/5 rounded-xl p-3.5">
+              <div className="flex items-center justify-between border border-rose-200 dark:border-rose-500/15 bg-rose-50 dark:bg-rose-950/10 rounded-xl p-3.5">
                 <div className="flex flex-col">
-                  <span className="text-xs font-semibold text-rose-300">Clear Chat History</span>
-                  <span className="text-[10px] text-surface-muted mt-0.5">Permanently delete all chats from this device</span>
+                  <span className="text-xs font-semibold text-rose-700 dark:text-rose-300">Clear Chat History</span>
+                  <span className="text-[10px] text-rose-600/80 dark:text-slate-400 mt-0.5">Permanently delete all chats from this device</span>
                 </div>
                 <button
                   onClick={() => {

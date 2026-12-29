@@ -26,11 +26,11 @@ export function ConversationList({
   if (filteredConversations.length === 0) {
     return (
       <div className="flex-grow flex flex-col items-center justify-center text-center p-6 select-none">
-        <Inbox size={28} className="text-surface-muted mb-2 animate-bounce-delay-150" />
-        <p className="text-xs text-surface-muted font-medium">
+        <Inbox size={28} className="text-slate-400 dark:text-slate-500 mb-2 animate-bounce-delay-150" />
+        <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
           {searchQuery ? 'No matching chats found' : 'No chats yet'}
         </p>
-        <p className="text-[10px] text-surface-muted/60 mt-1 max-w-[180px]">
+        <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 max-w-[180px]">
           {searchQuery ? 'Try searching different terms' : 'Click "New Chat" above to start'}
         </p>
       </div>
@@ -43,7 +43,7 @@ export function ConversationList({
     if (items.length === 0) return null;
     return (
       <div key={title} className="mb-4">
-        <h3 className="px-5 mb-1.5 text-[10px] font-bold tracking-wider text-surface-muted uppercase">
+        <h3 className="px-5 mb-1.5 text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
           {title}
         </h3>
         <div className="flex flex-col gap-0.5">
