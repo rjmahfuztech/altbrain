@@ -4,7 +4,7 @@ import { WelcomeScreen } from './WelcomeScreen';
 import { MessageList } from './MessageList';
 import { TypingIndicator } from './TypingIndicator';
 import { motion } from 'framer-motion';
-import { LogIn, UserPlus, BrainCircuit, Sparkles, Menu } from 'lucide-react';
+import { LogIn, UserPlus, BrainCircuit, Menu } from 'lucide-react';
 
 export function ChatArea({
   chat,
@@ -52,10 +52,6 @@ export function ChatArea({
               </div>
               <span className="text-sm font-bold text-slate-900 dark:text-slate-100 tracking-tight">AltBrain</span>
             </div>
-            <span className="hidden sm:inline-flex items-center gap-1 ml-1 px-2.5 py-0.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-[10px] font-semibold text-brand-600 dark:text-brand-300">
-              <Sparkles size={9} />
-              Powered by Gemini
-            </span>
           </div>
 
           {/* Auth CTAs */}
