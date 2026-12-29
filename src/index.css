@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   THEME DEFINITIONS — Light Mode (:root) & Dark Mode (html.dark)
+   ============================================================ */
+:root {
+  --surface: #ffffff;
+  --surface-card: #f8f9fa;
+  --surface-input: #f1f3f5;
+  --surface-border: #e9ecef;
+  --surface-muted: #6c757d;
+  
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  
+  color-scheme: light;
+}
+
+html.dark {
+  --surface: #0d0d0f;
+  --surface-card: #161618;
+  --surface-input: #1e1e28;
+  --surface-border: #2a2a2e;
+  --surface-muted: #6b6b80;
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  
+  color-scheme: dark;
+}
+
+/* ============================================================
+   BASE ENFORCEMENT
+   ============================================================ */
+@layer base {
+  html, body {
+    background-color: var(--surface);
+    color: var(--text-primary);
+    @apply font-sans antialiased overflow-hidden select-none;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--surface-border);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(124, 106, 247, 0.5);
+  }
+}
+
+/* ============================================================
+   UTILITY CLASSES & THEME HELPERS
+   ============================================================ */
+@layer utilities {
+  .glassmorphism {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--surface-border);
+  }
+  html.dark .glassmorphism {
+    background-color: rgba(22, 22, 24, 0.85);
+  }
+  
+  .brand-glow { box-shadow: 0 0 40px 10px rgba(124,106,247,0.15); }
+  .brand-glow-hover:hover { box-shadow: 0 0 25px 5px rgba(124,106,247,0.3); }
+
+  /* Theme-aware text helpers */
+  .text-theme-primary   { color: var(--text-primary); }
+  .text-theme-secondary { color: var(--text-secondary); }
+  .text-theme-muted     { color: var(--text-muted); }
+}
+
+/* ============================================================
+   MARKDOWN PROSE STYLING
+   ============================================================ */
+.prose-custom {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.prose-custom p { @apply mb-4 last:mb-0; }
+.prose-custom h1, .prose-custom h2,
+.prose-custom h3, .prose-custom h4 {
+  font-weight: 600;
+  color: var(--text-primary);
+  @apply mt-6 mb-3 first:mt-0;
+}
+.prose-custom h1 { @apply text-xl; }
+.prose-custom h2 { @apply text-lg; }
+.prose-custom h3 { @apply text-base; }
+
+.prose-custom ul  { @apply list-disc list-inside mb-4 pl-2; }
+.prose-custom ol  { @apply list-decimal list-inside mb-4 pl-2; }
+.prose-custom li  { @apply mb-1.5 last:mb-0; }
+.prose-custom strong { font-weight: 700; color: var(--text-primary); }
+.prose-custom em     { font-style: italic; }
+
+.prose-custom blockquote {
+  @apply border-l-4 border-brand-500 pl-4 py-1 italic my-4 rounded-r-md;
+  background: rgba(124,106,247,0.06);
+  color: var(--text-secondary);
+}
+.prose-custom table   { @apply w-full border-collapse mb-4 text-left text-xs; }
+.prose-custom th {
+  border-bottom: 1px solid var(--surface-border);
+  background: var(--surface-input);
+  color: var(--text-primary);
+  @apply px-3 py-2 font-medium;
+}
+.prose-custom td {
+  border-bottom: 1px solid var(--surface-border);
+  color: var(--text-secondary);
+  @apply px-3 py-2;
+}
+
+.prose-custom code:not(pre code) {
+  @apply bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-300 px-1.5 py-0.5 rounded font-mono text-xs;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes bounce-delay {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+.animate-bounce-delay-0   { animation: bounce-delay 1.2s infinite ease-in-out; }
+.animate-bounce-delay-150 { animation: bounce-delay 1.2s infinite ease-in-out 0.15s; }
+.animate-bounce-delay-300 { animation: bounce-delay 1.2s infinite ease-in-out 0.3s; }
