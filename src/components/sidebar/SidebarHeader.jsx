@@ -14,7 +14,7 @@ export function SidebarHeader({ onNewChat, onCloseMobileSidebar }) {
       
       {/* Brand Logo and Title */}
       <div className="flex items-center gap-2.5 px-1 py-0.5">
-        <div className="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center shadow-md shadow-brand-500/25 text-white flex-shrink-0">
+        <div className="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center shadow-lg shadow-brand-500/25 text-white flex-shrink-0 animate-pulse-glow">
           <BrainCircuit size={22} className="stroke-[2.2]" />
         </div>
         <div className="flex flex-col">
