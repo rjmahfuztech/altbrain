@@ -85,7 +85,7 @@ altbrain/
 ### 2. Clone & Install Dependencies
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/rjmahfuztech/altbrain.git
 cd altbrain
 npm install
 ```
@@ -142,4 +142,4 @@ Open the local URL printed by Vite (typically `http://localhost:5173`) in your b
 
 ## 📄 License
 
-This project is open source and available under the MIT License.
+This project is private (`"private": true` in `package.json`). Add a license file if you plan to distribute it publicly.
