@@ -142,4 +142,4 @@ Open the local URL printed by Vite (typically `http://localhost:5173`) in your b
 
 ## 📄 License
 
-This project is private (`"private": true` in `package.json`). Add a license file if you plan to distribute it publicly.
+This project is open source and available under the [MIT License](LICENSE).
