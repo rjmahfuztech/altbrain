@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 export function AppShell({ children, sidebar, isSidebarOpen, setIsSidebarOpen, hideSidebar = false }) {
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-white dark:bg-[#0d0d0f] text-slate-900 dark:text-slate-100 font-sans transition-colors duration-200">
+    <div className="flex h-[100dvh] w-screen overflow-hidden bg-white dark:bg-[#0d0d0f] text-slate-900 dark:text-slate-100 font-sans transition-colors duration-200">
       
       {/* Desktop Sidebar */}
       {!hideSidebar && (

@@ -62,7 +62,7 @@ export function MessageInput({
   };
 
   return (
-    <div className="p-3 sm:p-4 bg-gradient-to-t from-white via-white to-white/0 dark:from-[#0d0d0f] dark:via-[#0d0d0f] dark:to-[#0d0d0f]/0 border-t border-slate-200 dark:border-[#2a2a2e] sticky bottom-0 select-none z-20">
+    <div className="px-3 pt-2 pb-2.5 sm:p-4 bg-gradient-to-t from-white via-white to-white/0 dark:from-[#0d0d0f] dark:via-[#0d0d0f] dark:to-[#0d0d0f]/0 border-t border-slate-200 dark:border-[#2a2a2e] sticky bottom-0 select-none z-20">
       <div className="max-w-3xl mx-auto w-full flex flex-col gap-1.5">
 
         {/* ── Input Wrapper ── */}

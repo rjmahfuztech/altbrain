@@ -4,7 +4,7 @@ import { WelcomeScreen } from './WelcomeScreen';
 import { MessageList } from './MessageList';
 import { TypingIndicator } from './TypingIndicator';
 import { motion } from 'framer-motion';
-import { LogIn, UserPlus, BrainCircuit, Sparkles } from 'lucide-react';
+import { LogIn, UserPlus, BrainCircuit, Sparkles, Menu } from 'lucide-react';
 
 export function ChatArea({
   chat,
@@ -36,12 +36,14 @@ export function ChatArea({
       {isGuest && (
         <div className="flex-shrink-0 h-[56px] border-b border-slate-200 dark:border-[#2a2a2e] bg-slate-50/80 dark:bg-[#161618]/80 backdrop-blur-md flex items-center justify-between px-4 sm:px-6 z-20">
           {/* Brand */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               onClick={onToggleMobileSidebar}
-              className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 rounded-xl transition-colors cursor-pointer md:hidden flex-shrink-0"
-              title="Open Sidebar"
+              className="p-2 -ml-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/60 dark:hover:bg-[#1e1e28] rounded-xl transition-colors cursor-pointer md:hidden flex-shrink-0 flex items-center gap-1.5"
+              title="Open Menu"
+              aria-label="Open Menu"
             >
+              <Menu size={18} />
               <BrainCircuit size={18} className="text-brand-500" />
             </button>
             <div className="hidden md:flex items-center gap-2.5">
